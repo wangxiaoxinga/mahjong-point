@@ -1,0 +1,5 @@
+CREATE USER 'mahjong_practice'@'APP_PRIVATE_IP' IDENTIFIED BY 'REPLACE_WITH_STRONG_DATABASE_PASSWORD';
+GRANT SELECT ON mahjong_corpus_v1.datasets TO 'mahjong_practice'@'APP_PRIVATE_IP';
+GRANT SELECT ON mahjong_corpus_v1.games TO 'mahjong_practice'@'APP_PRIVATE_IP';
+GRANT SELECT ON mahjong_corpus_v1.rounds TO 'mahjong_practice'@'APP_PRIVATE_IP';
+GRANT SELECT ON mahjong_corpus_v1.wins TO 'mahjong_practice'@'APP_PRIVATE_IP';

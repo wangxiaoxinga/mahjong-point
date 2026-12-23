@@ -1,0 +1,65 @@
+.discard-editor { container-type: inline-size; min-width: 0; }
+.discard-editor .heading-title { margin-right: auto; }
+.discard-editor .text-import[aria-expanded="true"] { color: var(--gold-bright); }
+.discard-editor-board {
+  --editor-tile: min(40px, calc((100cqi - 120px) / 14));
+  margin: 14px 16px 0;
+  padding: 6px 12px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  background: #08271e99;
+  border: 1px solid #ffffff0b;
+  border-radius: 8px;
+}
+.discard-editor-board h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 500;
+}
+.discard-editor-board h3 span { color: var(--muted); font-size: 12px; }
+.discard-editor-draw { padding-left: 12px; border-left: 1px solid var(--line); }
+.discard-editor-draw h3 { justify-content: center; }
+.discard-editor-slots { display: flex; flex-wrap: wrap; gap: 4px 3px; margin-top: 4px; }
+.discard-editor-slots .mahjong-tile, .discard-editor-slots .tile-placeholder {
+  width: var(--editor-tile);
+  height: auto;
+  aspect-ratio: 38 / 54;
+}
+.discard-editor-slots .discard-slot-active .mahjong-tile { outline: 2px solid var(--gold); outline-offset: 1px; }
+.discard-editor .palette-heading:last-child { margin-block: 4px; }
+.discard-editor-import { margin: 16px 20px 20px; font-size: 13px; }
+.discard-editor-import input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 16px;
+  color: #eef5ee;
+  background: #071e1755;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+}
+.discard-editor-import p { margin-block: 10px; line-height: 1.7; color: var(--muted); }
+.discard-editor-import > div:last-child { display: flex; justify-content: flex-end; gap: 20px; margin-top: 10px; }
+@container (max-width: 520px) {
+  .discard-editor-board {
+    --editor-tile: min(46px, calc((100cqi - 80px) / 8));
+    margin: 10px 9px 0;
+    padding: 5px 9px 11px;
+    gap: 8px;
+  }
+  .discard-editor-draw { padding-left: 8px; }
+  .discard-editor-main .discard-editor-slots { display: grid; grid-template-columns: repeat(7, var(--editor-tile)); }
+  .discard-editor-import { margin: 14px; }
+}
+@container (max-width: 340px) {
+  .discard-editor-board h3 { font-size: 12px; gap: 4px; }
+  .discard-editor-board h3 span { font-size: 11px; }
+  .discard-editor-slots .mahjong-tile { padding: 1px; }
+  .discard-editor .palette-heading { gap: 4px; }
+}

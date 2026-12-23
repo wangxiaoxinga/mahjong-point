@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+test('便携版不联网也可算点、查看练习解析和比较舍牌', async ({ page, context }) => {
+  const outbound: string[] = [];
+  const errors: string[] = [];
+  page.on('request', request => { if (/^https?:/.test(request.url())) outbound.push(request.url()); });
+  page.on('pageerror', error => errors.push(error.message));
+  await context.setOffline(true);
+  await page.setViewportSize({width: 1280, height: 790});
+  await page.addInitScript(() => { Math.random = () => 0.62; });
+  await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+  await expect(page.getByRole('button', { name: '文本导入' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '拍照录牌' })).toHaveCount(0);
+  await page.getByRole('button', {name: '文本导入'}).click();
+  await page.getByLabel('暗手 / 完整牌型').fill('123456m23488p123s');
+  await page.getByLabel('和牌（可选）').fill('1m');
+  await page.getByRole('button', {name: '导入牌型'}).click();
+  await page.getByRole('button', {name: '计算点数', exact: true}).click();
+  await expect(page.getByTestId('total-score')).toHaveText('1,000点');
+  await page.getByRole('link', {name: '算点练习'}).click();
+  await expect(page.getByText('本地题库', { exact: true })).toBeVisible();
+  await expect(page.getByRole('main')).not.toContainText(/雀魂|天凤|王座间|凤凰桌/);
+  await page.screenshot({path: 'artifacts/offline-practice.png'});
+  await page.getByRole('button', {name: '先看解析'}).click();
+  await expect(page.getByRole('heading', {name: '答案解析'})).toBeVisible();
+  await page.getByRole('link', {name: '何切训练'}).click();
+  await expect(page.getByRole('heading', {name: '四家可见舍牌'})).toBeVisible();
+  await expect(page.getByText(/^本地题库 · 第 \d+ 题$/)).toBeVisible();
+  await expect(page.getByRole('main')).not.toContainText(/雀魂|天凤|王座间|凤凰桌/);
+  await page.getByRole('button', {name: /^选择摸牌/}).click();
+  await page.screenshot({path: 'artifacts/offline-discard.png'});
+  await page.getByRole('button', {name: '确认舍牌'}).click();
+  await expect(page.getByRole('region', {name: '舍牌排名'})).toBeVisible();
+  expect(errors).toEqual([]);
+  expect(outbound).toEqual([]);
+});

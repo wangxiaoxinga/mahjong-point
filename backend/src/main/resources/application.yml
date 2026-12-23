@@ -1,0 +1,46 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8787}
+  shutdown: graceful
+  forward-headers-strategy: none
+  max-http-request-header-size: 8KB
+  tomcat:
+    connection-timeout: 10s
+    threads:
+      max: 32
+    max-connections: 256
+    accept-count: 32
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: mahjong-practice
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:mahjong_corpus_v1}?characterEncoding=UTF-8&connectionTimeZone=UTC&sslMode=${DB_SSL_MODE:VERIFY_IDENTITY}&allowPublicKeyRetrieval=${DB_ALLOW_PUBLIC_KEY_RETRIEVAL:false}&connectTimeout=5000&socketTimeout=120000
+    username: ${DB_USER:mahjong_practice}
+    password: ${DB_PASSWORD:}
+    hikari:
+      read-only: true
+      maximum-pool-size: ${DB_POOL_SIZE:6}
+      minimum-idle: 1
+      connection-timeout: 5000
+  jackson:
+    deserialization:
+      fail-on-trailing-tokens: true
+practice:
+  enabled: ${PRACTICE_ENABLED:false}
+  question-ttl: ${PRACTICE_QUESTION_TTL:20m}
+  max-questions: ${PRACTICE_MAX_QUESTIONS:10000}
+  rate-limit-per-minute: ${PRACTICE_RATE_LIMIT:60}
+  max-clients: ${PRACTICE_MAX_CLIENTS:10000}
+  engine-contexts: ${PRACTICE_ENGINE_CONTEXTS:2}
+  trust-proxy: ${PRACTICE_TRUST_PROXY:false}
+  allowed-origins: ${PRACTICE_ALLOWED_ORIGINS:http://127.0.0.1:8787,http://localhost:8787,http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8080,http://localhost:8080}
+discard:
+  bank-path: ${DISCARD_BANK_PATH:}
+photo:
+  model-path: ${PHOTO_MODEL_PATH:}
+  detector-path: ${PHOTO_DETECTOR_PATH:}

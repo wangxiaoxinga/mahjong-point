@@ -1,0 +1,32 @@
+{
+  "name": "mahjong-point",
+  "license": "MIT",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/inline-build.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:tools": "node --test tools/paipu-import/discard-bank.test.cjs tools/paipu-import/import.test.cjs tools/paipu-import/validate-engine.test.cjs",
+    "data:export": "node tools/paipu-import/export-banks.cjs",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@kobalab/majiang-core": "1.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "0.25.12",
+    "typescript": "~5.6.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.11"
+  }
+}

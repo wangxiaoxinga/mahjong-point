@@ -1,0 +1,23 @@
+[Unit]
+Description=Mahjong Point optional API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mahjong
+Group=mahjong
+WorkingDirectory=/opt/mahjong-practice
+EnvironmentFile=/etc/mahjong-practice/backend.env
+ExecStart=/usr/bin/java -Xms128m -Xmx768m -jar /opt/mahjong-practice/mahjong-practice.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

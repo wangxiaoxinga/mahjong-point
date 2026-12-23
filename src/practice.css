@@ -1,0 +1,115 @@
+.practice-shell { max-width: 1240px; }
+.practice-help, .practice-footnote { color: var(--muted); font-size: 13px; line-height: 1.9; }
+.practice-toolbar { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding-bottom: 14px; font-size: 13px; }
+.practice-toolbar strong { color: var(--gold-bright); }
+.practice-toolbar .text-button, .practice-review-actions .text-button { font-size: 13px; min-height: 38px; }
+.practice-toolbar > span { margin-left: auto; color: var(--muted); }
+.practice-toolbar b { color: var(--gold); }
+.practice-toolbar select { margin-left: 10px; padding: 9px 12px; color: #eef5ee; background: #163d2d; border: 1px solid var(--line); border-radius: 6px; }
+.practice-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.practice-question h2, .practice-answer h2, .practice-verdict h2 { font-size: 16px; }
+.practice-question-body, .practice-answer-body { padding: 18px 20px; }
+.practice-question-body h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 16px 0 8px; }
+.practice-question-body h3 small { font-weight: 400; font-size: 12px; margin-left: 7px; }
+.practice-melds, .practice-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.practice-situation { border: 1px solid var(--line); border-radius: 8px; background: #071e1740; }
+.practice-situation dl { margin: 0; }
+.practice-situation-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 0; }
+.practice-situation-main > div { min-width: 0; padding: 0 16px; }
+.practice-situation-main > div + div { border-left: 1px solid var(--line); }
+.practice-situation-main dt, .practice-situation-counters dt { color: #a9bfb0; font-size: 12px; font-weight: 500; line-height: 1.5; }
+.practice-situation-main dd, .practice-situation-counters dd { margin: 3px 0 0; color: #edf4e9; font-size: 14px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.practice-situation-main dd { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.practice-seat-role { color: #a9bfb0; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.practice-situation-main .is-dealer .practice-seat-role { color: var(--gold-bright); }
+.practice-situation-main .is-tsumo dd, .practice-situation-main .is-ron dd { color: var(--gold-bright); }
+.practice-situation-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--line); }
+.practice-situation-counters > div { min-width: 0; }
+.practice-situation-counters small { display: inline-block; font-size: 12px; font-weight: 400; color: #a9bfb0; }
+.practice-conditions-panel { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.practice-question-body .practice-conditions-panel h3 { margin: 0; font-size: 12px; font-weight: 500; line-height: 1.5; color: #a9bfb0; }
+.practice-conditions-panel.has-conditions { border-color: #e4bf7440; background: #e4bf7408; }
+.practice-condition-list { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.practice-condition-list li { color: var(--gold-bright); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.practice-no-conditions { font-size: 14px; line-height: 1.5; color: #a9bfb0; }
+.practice-tiles { gap: 4px; padding-bottom: 4px; }
+.practice-hand-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding-top: 18px; }
+.practice-hand-row h3 { margin-top: 0; }
+.practice-question .mahjong-tile:not(.small) { width: clamp(32px, 2.95vw, 40px); height: auto; aspect-ratio: 40 / 57; }
+.practice-winning { padding-left: 12px; border-left: 1px solid var(--line); }
+.practice-winning h3 { text-align: center; color: var(--gold); }
+.practice-indicators { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.practice-rules { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.9; }
+.practice-rules summary { cursor: pointer; color: var(--gold); }
+.practice-rules p { margin-top: 10px; }
+.practice-answer-column { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.practice-answer fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.practice-answer legend { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.practice-kind { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+.practice-kind label { display: flex; align-items: center; gap: 6px; }
+.practice-kind input { accent-color: var(--gold); }
+.practice-pickers { display: grid; gap: 8px; margin: 12px 0 16px; }
+.picker-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.picker-heading label { font-size: 14px; font-weight: 600; }
+.picker-heading small { font-size: 12px; color: var(--muted); }
+.picker-heading select { margin-left: auto; padding: 0 4px; min-width: 96px; min-height: 36px; text-align-last: right; background: var(--panel); color: var(--gold-bright); border: 0; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.picker-heading select:invalid { font-size: 13px; font-weight: 400; color: var(--muted); }
+.picker-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.picker-options button { min-height: 44px; font-size: 16px; font-weight: 500; color: #deede1; background: #0b2c22; border: 1px solid #adccb53b; border-radius: 6px; touch-action: pan-y pinch-zoom; }
+.picker-options button[aria-pressed="true"] { color: #173221; background: var(--gold); border-color: var(--gold-bright); font-weight: 700; }
+.picker-options button:focus-visible { outline-offset: 1px; }
+@media (hover: hover) {
+  .picker-options button:hover:not(:disabled) { border-color: var(--gold); }
+  .picker-heading select:hover { color: var(--gold-bright); cursor: pointer; }
+}
+.practice-payment-fields label { display: flex; flex-direction: column; gap: 9px; font-size: 12px; color: var(--muted); min-width: 0; }
+.practice-answer input[type='number'] { width: 100%; color: #eef5ee; background: #071e1755; border: 1px solid #ffffff20; border-radius: 7px; padding: 11px 12px; font-size: 19px; min-width: 0; }
+.practice-answer input:disabled { opacity: .6; }
+.practice-payment-fields { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 14px; margin-top: 16px; }
+.practice-help { font-size: 13px; }
+.practice-help b { color: var(--gold); font-weight: 500; }
+.practice-actions { display: flex; gap: 20px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.practice-submit-error { margin-top: 14px; }
+.practice-actions .primary-button { flex: 1; min-width: 130px; }
+.practice-verdict { padding: 18px 20px; border-color: #e4bf7444; scroll-margin-block: 14px; }
+.practice-verdict.is-correct { border-color: #86c99566; }
+.practice-verdict h2 { color: var(--gold-bright); }
+.practice-comparison { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 12px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.practice-comparison th { font-weight: 500; color: #b6caba; }
+.practice-comparison th:first-child { text-align: left; width: 34%; }
+.practice-comparison th, .practice-comparison td { padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.practice-comparison .is-miss td:first-of-type, .practice-comparison .is-miss span { color: #ffbf99; }
+.practice-comparison .is-match span { color: #9cdbaf; }
+.practice-comparison td:last-child { font-weight: 600; }
+.practice-review-actions { display: flex; gap: 24px; margin-top: 6px; }
+.practice-verdict p { font-size: 12px; margin-top: 14px; line-height: 1.8; color: var(--muted); }
+.practice-notice { padding: 24px; display: flex; justify-content: space-between; gap: 16px; line-height: 1.8; font-size: 13px; }
+.practice-notice button { flex-shrink: 0; color: var(--gold); }
+.practice-footnote { margin: 18px 0 10px; font-size: 12px; }
+@media (max-width: 1000px) { .practice-grid { grid-template-columns: minmax(0,1fr); gap: 14px; } }
+@media (max-width: 600px) {
+  .practice-question-body, .practice-answer-body, .practice-verdict { padding: 14px; }
+  .practice-situation-main > div { padding: 0 10px; }
+  .practice-situation-main dd { gap: 2px 6px; }
+  .practice-situation-counters { padding: 8px 10px; }
+  .practice-conditions-panel { padding: 8px 10px; gap: 6px 12px; }
+  .practice-toolbar { gap: 2px 10px; padding-bottom: 10px; }
+  .practice-toolbar select { margin-left: 3px; padding: 8px 5px; }
+  .practice-toolbar > .text-button { margin-left: auto; }
+  .practice-toolbar > span { margin-left: 0; }
+  .practice-indicators { gap: 4px 12px; }
+  .practice-question .mahjong-tile:not(.small) { width: clamp(32px, 9vw, 38px); }
+  .practice-hand-row { padding-top: 14px; gap: 8px; }
+  .practice-winning { padding-left: 8px; }
+  .practice-pickers { gap: 6px; margin: 8px 0 12px; }
+  .picker-options { gap: 4px; }
+  .practice-payment-fields { margin-top: 12px; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .practice-hand-row .practice-tiles { gap: 3px; }
+  .practice-hand-row .mahjong-tile:not(.small) { width: clamp(28px, calc((100vw - 124px) / 7), 32px); }
+  .practice-comparison { font-size: 12px; }
+  .practice-comparison th:first-child { width: 38%; }
+  .practice-payment-fields label { font-size: 11px; }
+  .practice-kind { gap: 8px; }
+}
